@@ -1,6 +1,5 @@
 import winston from 'winston'
 
-// Улучшение логирования ошибок
 const logger = winston.createLogger({
   level: 'info',
   format: winston.format.combine(

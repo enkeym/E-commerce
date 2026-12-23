@@ -17,7 +17,6 @@ const FileInput = ({
     if (files.length > 0) {
       const file = files[0];
 
-      // Проверка типа файла
       if (!file.type.startsWith('image/')) {
         setError('Please upload a valid image file.');
         setFileName('');
@@ -25,7 +24,6 @@ const FileInput = ({
         return;
       }
 
-      // Проверка размера файла
       const fileSizeMB = file.size / (1024 * 1024);
       if (fileSizeMB > maxSizeMB) {
         setError(`File size exceeds the ${maxSizeMB}MB limit.`);

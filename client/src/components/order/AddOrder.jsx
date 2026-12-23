@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useAddOrdersMutation } from "../../app/services/ordersApi";
 import { clearCart, setCartError, setCartStatus } from "../../features/cartSlice";
-import { addOrder } from "../../features/ordersSlice"; // Импортируем действие для добавления заказа
+import { addOrder } from "../../features/ordersSlice";
 import Loader from "../loader/Loader";
 
 const AddOrder = () => {

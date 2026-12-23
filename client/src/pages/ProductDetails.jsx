@@ -23,7 +23,6 @@ const ProductDetails = () => {
   const { image, title, price, description, userId } = data;
   const apiUrl = import.meta.env.VITE_API_URL;
 
-  // Поиск товара в корзине по его productId
   const cartItem = cartItems.find((item) => item.productId === id);
 
   const handleDelete = async (e) => {

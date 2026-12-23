@@ -11,7 +11,6 @@ import FormInput from "../../ui/forms/FormInput";
 import styles from './Register.module.css';
 
 
-// Паттерны для валидации полей
 const namePattern = /^[A-Za-z0-9]{1,16}$/;
 const passwordPattern = /^(?=.*[a-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,16}$/;
 const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;

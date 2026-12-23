@@ -33,7 +33,6 @@ app.use(express.urlencoded({ extended: true }))
 
 app.use(cookieParser())
 
-// Serve static files from the 'uploads' folder
 app.use('/uploads', express.static(path.join(__dirname, '/uploads')))
 
 app.use('/api/users', user)
@@ -42,7 +41,6 @@ app.use('/api/products', product)
 app.use('/api/orders', order)
 app.use('/api/cart', cart)
 
-//build root
 if (process.env.NODE_ENV === 'production') {
   const __dirname = path.resolve()
   app.use(express.static(path.join(__dirname, 'client/dist')))

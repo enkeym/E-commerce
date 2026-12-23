@@ -4,14 +4,11 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { defineConfig } from 'vite'
 
-// Получаем текущий путь через fileURLToPath
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// Загружаем .env файл из кастомного пути
 config({ path: path.resolve(__dirname, '../.env') })
 
-// Конфигурация Vite
 export default defineConfig({
   plugins: [react()],
   server: {

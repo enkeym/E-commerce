@@ -183,7 +183,6 @@ const removeProducts = asyncHandler(async (req, res) => {
       where: { productId: id }
     })
 
-    // Удаление изображения
     if (product.image) {
       const oldImagePath = path.join(__dirname, '..', product.image)
       fs.unlink(oldImagePath, (err) => {
@@ -226,7 +225,6 @@ const editProducts = asyncHandler(async (req, res) => {
       return res.status(404).json({ message: 'Product not found' })
     }
 
-    //Удаление старого изображения
     if (req.file && existingProduct.image) {
       const oldImagePath = path.join(__dirname, '..', existingProduct.image)
 

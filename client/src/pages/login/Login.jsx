@@ -12,7 +12,6 @@ import { setCartItems } from '../../features/cartSlice';
 import FormInput from '../../ui/forms/FormInput';
 import styles from './Login.module.css';
 
-// Паттерны для валидации полей
 const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const passwordPattern = /^[a-z0-9]{6,16}$/;
 

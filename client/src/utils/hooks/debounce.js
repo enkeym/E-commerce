@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/* Функция для создания задержки во время поиска */
 export function useDebounce(value, delay) {
   const [debounced, setDebounced] = useState(value)
 

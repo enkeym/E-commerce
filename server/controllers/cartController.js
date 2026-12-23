@@ -3,7 +3,6 @@ import { prisma } from '../prisma/prisma-client.js'
 import logger from '../utils/logger.js'
 
 // GET /api/cart
-// Получение корзины пользователя
 const getCart = asyncHandler(async (req, res) => {
   const userId = req.user?.id
 
@@ -27,7 +26,6 @@ const getCart = asyncHandler(async (req, res) => {
       return res.status(200).json([])
     }
 
-    // Формируем список товаров в корзине
     const cartItems = cart.products.map((cartProduct) => ({
       ...cartProduct,
       product: {
@@ -45,7 +43,6 @@ const getCart = asyncHandler(async (req, res) => {
 })
 
 // POST /api/cart
-// Добавление продукта в корзину
 const addToCart = asyncHandler(async (req, res) => {
   const { productId, quantity: quantityStr = 1 } = req.body
   const userId = req.user?.id
@@ -114,7 +111,6 @@ const addToCart = asyncHandler(async (req, res) => {
 })
 
 // DELETE /api/cart/remove/:productId
-// Удаление продукта из корзины
 const removeFromCart = asyncHandler(async (req, res) => {
   const { productId } = req.params
   const userId = req.user?.id

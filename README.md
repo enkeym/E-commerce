@@ -1,33 +1,41 @@
 # E-commerce
 
-Учебное fullstack-приложение интернет-магазина с клиентской и серверной частями.
+A full-stack learning project that follows a purchase from product search to order history. Users can register, list products with images, manage a cart and place orders. Checkout records an order in SQLite. It does not process payments.
 
-## Возможности
+**React · Redux Toolkit · RTK Query · Vite · Express · Prisma · SQLite**
 
-- Регистрация, вход и управление профилем пользователя.
-- Каталог товаров, категории, поиск и пагинация.
-- Корзина и оформление заказов.
-- CRUD для товаров и категорий.
+## Follow a request
 
-## Стек
+| Layer | Where to look |
+| --- | --- |
+| Client | [RTK Query setup](client/src/app/services/api.js) configures the API origin, credentials, retries and cache tags. |
+| API | [Express routes](server/routes/) connect the storefront to controllers for accounts, products, categories, carts and orders. |
+| Checkout | [Cart operations](server/controllers/cartController.js) and [order handling](server/controllers/orderController.js) show how the API reads and writes the shopper's data. |
+| Storage | The [Prisma schema](server/prisma/schema.prisma) defines the relationships. Product images are stored separately in `server/uploads/`. |
 
-React · Redux Toolkit / RTK Query · Vite · Node.js · Express · Prisma · SQLite
+## Run locally
 
-## Архитектура
+Use Node.js and Yarn Classic. Run the API and client in separate terminals from the repository root.
 
-- `client/` — интерфейс, состояние и API-сервисы.
-- `server/` — REST API, контроллеры, middleware и Prisma.
-- `server/prisma/schema.prisma` — модель данных.
+**API** — the following commands use a temporary signing secret for this shell. Signing in again is required after restarting with a different secret.
 
-## Запуск
-
-Установите зависимости отдельно в `server/` и `client/` через `yarn install`. Настройте локальные параметры авторизации, выполните миграции Prisma (`yarn migrate` в `server/`), затем запустите:
-
-```bash
-# server/
+```sh
+cd server
+yarn install
+export JWT_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+yarn migrate --name init
+yarn generate
 yarn start
-# client/ (отдельный терминал)
-yarn dev
 ```
 
-Клиент использует порт 3000, API по умолчанию — 5000. Приложение предназначено для обучения, а не для работы с реальными платежами и персональными данными.
+Prisma creates `server/prisma/dev.db`. The API listens on port 5000 by default. For a persistent local signing secret, set `JWT_SECRET` in `server/.env`.
+
+**Client** — set the API origin explicitly. The fallback in the client points to a remote host.
+
+```sh
+cd client
+yarn install
+VITE_API_URL=http://localhost:5000 yarn dev
+```
+
+Open [localhost:3000](http://localhost:3000). Register a test account, create a category and product, then add the product to your cart and place an order. Use sample data only.
